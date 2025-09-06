@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Temperature Converter</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(-45deg, #ff9800, #ff5f6d, #4facfe, #00f2fe);
+      background-size: 400% 400%;
+      animation: gradientShift 12s ease infinite;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.15);
+      padding: 40px;
+      border-radius: 15px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+      width: 350px;
+      text-align: center;
+      color: #fff;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      font-size: 28px;
+      background: linear-gradient(45deg, #fff, #ffea00);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    input, select, button {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+      outline: none;
+      transition: all 0.3s ease;
+    }
+
+    input, select {
+      background: rgba(255,255,255,0.2);
+      color: #fff;
+    }
+
+    input::placeholder {
+      color: #ddd;
+    }
+
+    input:focus, select:focus {
+      background: rgba(255,255,255,0.3);
+      box-shadow: 0 0 12px rgba(255,255,255,0.4);
+    }
+
+    button {
+      background: linear-gradient(45deg, #ff9800, #ff5f6d);
+      color: #fff;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    button:hover {
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+    }
+
+    .result {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #ffeb3b;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>🌡 Temperature Converter</h1>
+    
+   
+    <input type="number" id="tempInput" placeholder="Enter temperature" />
+
+
+    <select id="unitFrom">
+      <option value="Celsius">Celsius</option>
+      <option value="Fahrenheit">Fahrenheit</option>
+      <option value="Kelvin">Kelvin</option>
+    </select>
+
+    <select id="unitTo">
+      <option value="Celsius">Celsius</option>
+      <option value="Fahrenheit">Fahrenheit</option>
+      <option value="Kelvin">Kelvin</option>
+    </select>
+
+    <button onclick="convertTemp()">Convert</button>
+
+    
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    function convertTemp() {
+      let temp = parseFloat(document.getElementById("tempInput").value);
+      let from = document.getElementById("unitFrom").value;
+      let to = document.getElementById("unitTo").value;
+      let result = document.getElementById("result");
+
+      if (isNaN(temp)) {
+        result.innerHTML = "⚠ Please enter a valid number!";
+        return;
+      }
+
+    
+      if (from === to) {
+        result.innerHTML = `ℹ ${temp} ${from} is already in ${to}`;
+        return;
+      }
+
+      let converted = 0;
+
+  
+      if (from === "Celsius" && to === "Fahrenheit") {
+        converted = (temp * 9/5) + 32;
+      } else if (from === "Celsius" && to === "Kelvin") {
+        converted = temp + 273.15;
+      } else if (from === "Fahrenheit" && to === "Celsius") {
+        converted = (temp - 32) * 5/9;
+      } else if (from === "Fahrenheit" && to === "Kelvin") {
+        converted = (temp - 32) * 5/9 + 273.15;
+      } else if (from === "Kelvin" && to === "Celsius") {
+        converted = temp - 273.15;
+      } else if (from === "Kelvin" && to === "Fahrenheit") {
+        converted = (temp - 273.15) * 9/5 + 32;
+      }
+
+      result.innerHTML = `${temp} ${from} = ${converted.toFixed(2)} ${to}`;
+    }
+  </script>
+
+</body>
+</html>
+
+
+
